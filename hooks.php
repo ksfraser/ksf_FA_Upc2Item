@@ -36,9 +36,9 @@ class hooks_ksf_FA_Upc2Item extends hooks
      * pages remain reachable directly by URL either way.
      */
     function install_options($app) {
-        if ($app->id == 'orders' && method_exists($this, 'add_module_app')) {
-            $this->add_module_app('upc2item', _("UPC2Item"), 'modules/ksf_FA_Upc2Item/pages/scan.php', SA_ksf_FA_Upc2ItemVIEW);
-            $this->add_module_app('upc2item_config', _("UPC2Item Config"), 'modules/ksf_FA_Upc2Item/pages/config.php', SA_ksf_FA_Upc2ItemMANAGE);
+        if ($app->id == 'orders') {
+            $app->add_rapp_function(0, 'upc2item', _("UPC2Item"), 'modules/ksf_FA_Upc2Item/pages/scan.php', SA_ksf_FA_Upc2ItemVIEW);
+            $app->add_rapp_function(0, 'upc2item_config', _("UPC2Item Config"), 'modules/ksf_FA_Upc2Item/pages/config.php', SA_ksf_FA_Upc2ItemMANAGE);
         }
     }
 
